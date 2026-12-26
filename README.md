@@ -317,6 +317,19 @@ should be between 1280 and 1420 bytes.
 
     echo 1380 > intnetmtu.txt
 
+To find the value for your link, send do-not-fragment pings to the server's
+public address and lower the payload until they pass. The largest passing
+payload plus 28 bytes of IP and ICMP headers is the path MTU. Subtract 60 bytes
+of WireGuard overhead for an IPv4 endpoint, or 80 bytes for an IPv6 endpoint.
+
+    ping -M do -s 1472 -c 3 server.example.com   # Linux
+    ping -D -s 1472 -c 3 server.example.com      # macOS
+
+For example, a PPPoE link passes 1464 bytes, so the path MTU is 1492 and the
+WireGuard MTU is 1432 for IPv4 or 1412 for IPv6. A browser calculator that does
+this arithmetic for common link types is available at
+[VPNSmith](https://www.vpnsmith.com/en/tools/wireguard-mtu-calculator).
+
 ### Setting custom DNS
 
 #### Setting IPv4 resolver address
